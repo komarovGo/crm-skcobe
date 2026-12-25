@@ -1,0 +1,5 @@
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(config|bootstrap|store|crm)\.php$">
+    Require all denied
+  </FilesMatch>
+</IfModule>

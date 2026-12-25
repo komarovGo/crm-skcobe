@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.zip
+data/secret.key
+data/throttle.json
+data/order.json
+data/migrated.json
+data/favorites/*
+!data/favorites/.gitkeep
+data/history/*
+!data/history/.gitkeep
+data/clients/*
+!data/clients/.gitkeep
+data/proposals/*
+!data/proposals/.gitkeep
+deploy.env
