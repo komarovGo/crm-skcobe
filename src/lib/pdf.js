@@ -14,17 +14,27 @@ function loadFonts() {
 
 function loadLogo() {
   if (logoData) return Promise.resolve(logoData);
-  return fetch('/assets/img/logo.png').then((res) => {
+  return fetch('/assets/img/logo.svg').then((res) => {
     if (!res.ok) throw new Error('logo');
     return res.blob();
   }).then((blob) => new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      logoData = reader.result;
+    const url = URL.createObjectURL(blob);
+    const image = new Image();
+    image.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 251;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      logoData = canvas.toDataURL('image/png');
       resolve(logoData);
     };
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('logo'));
+    };
+    image.src = url;
   })).catch(() => null);
 }
 

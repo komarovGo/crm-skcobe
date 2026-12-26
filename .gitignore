@@ -14,3 +14,7 @@ data/clients/*
 data/proposals/*
 !data/proposals/.gitkeep
 deploy.env
+old-data/
+data/imported-old-data.json
+data/settings.json
+data/brigades.json

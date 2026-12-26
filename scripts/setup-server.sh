@@ -6,18 +6,20 @@ if [[ -z "${DEPLOY_HOST:-}" ]]; then
   exit 1
 fi
 
-ssh -o StrictHostKeyChecking=accept-new "$DEPLOY_HOST" 'bash -s' <<'EOF'
+DOMAIN="${DEPLOY_DOMAIN:-crm.sk-cobe.ru}"
+
+ssh -o StrictHostKeyChecking=accept-new "$DEPLOY_HOST" "DOMAIN='$DOMAIN' bash -s" <<'EOF'
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y nginx php-fpm php-cli php-mbstring php-xml php-gd unzip
+apt-get install -y nginx php-fpm php-cli php-mbstring php-xml php-gd unzip certbot python3-certbot-nginx
 PHP_SOCK=$(ls /run/php/php*-fpm.sock | head -n 1)
 mkdir -p /var/www/crm-skcobe
 cat >/etc/nginx/sites-available/crm-skcobe <<NGINX
 server {
-    listen 80 default_server;
-    listen [::]:80 default_server;
-    server_name _;
+    listen 80;
+    listen [::]:80;
+    server_name ${DOMAIN};
     root /var/www/crm-skcobe;
     index index.php;
     client_max_body_size 64m;
@@ -41,9 +43,9 @@ server {
 }
 NGINX
 ln -sfn /etc/nginx/sites-available/crm-skcobe /etc/nginx/sites-enabled/crm-skcobe
-rm -f /etc/nginx/sites-enabled/default
 nginx -t
-systemctl enable --now nginx php*-fpm || systemctl enable --now nginx
+systemctl enable --now nginx
+systemctl enable --now php*-fpm || true
 systemctl reload nginx
-echo "Сервер готов. Дальше: DEPLOY_HOST=${DEPLOY_HOST:-root@IP} ./scripts/deploy.sh"
+echo "Сервер готов для ${DOMAIN}. Дальше: DEPLOY_HOST=${DEPLOY_HOST:-root@IP} ./scripts/deploy.sh"
 EOF

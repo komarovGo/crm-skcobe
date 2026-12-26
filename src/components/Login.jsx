@@ -23,7 +23,7 @@ export default function Login({ onSuccess }) {
   return (
     <div className="gate">
       <form className="gate__card" onSubmit={onSubmit} autoComplete="off">
-        <img src="/assets/img/logo.png" alt="СК КУБ" width="180" />
+        <img src="/assets/img/logo.svg" alt="СК КУБ" width="220" />
         <h1>CRM СК КУБ</h1>
         <p>Введите пароль. На этом компьютере он запоминается на 3 дня.</p>
         <input

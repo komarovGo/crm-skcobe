@@ -261,7 +261,7 @@ function kp_quote_total($form) {
 }
 
 function kp_safe_image_name($name) {
-    return is_string($name) && preg_match('/^(hero|plans-\d+|photos-\d+)\.(jpg|png|webp)$/', $name) === 1;
+    return is_string($name) && preg_match('/^(hero|plans-\d+|photos-\d+|done-\d+)\.(jpg|png|webp)$/', $name) === 1;
 }
 
 function kp_write_image($dir, $base, $dataUrl) {
@@ -389,7 +389,7 @@ function kp_form_for_client($meta) {
 
 function kp_normalize_color($value) {
     $value = (string)$value;
-    return in_array($value, ['red', 'yellow', 'orange'], true) ? $value : '';
+    return in_array($value, ['red', 'yellow', 'orange', 'green', 'blue'], true) ? $value : '';
 }
 
 function kp_rrmdir($dir) {

@@ -19,7 +19,7 @@ try {
             kp_json(['ok' => false, 'error' => 'КП не найдено.'], 404);
         }
         $clientMeta = kp_load_meta(kp_clients_dir(), $item['clientId']);
-        if (!$clientMeta) {
+        if (!$clientMeta || !empty($clientMeta['trashed'])) {
             kp_json(['ok' => false, 'error' => 'Клиент этого КП не найден.'], 404);
         }
         $item['client'] = kp_client_meta($clientMeta);

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import config from '../lib/config.js';
 import { phoneProblem } from '../lib/format.js';
+import ColorPick from './ColorPick.jsx';
+import PlaceSuggest from './PlaceSuggest.jsx';
 
 const empty = {
   name: '',
@@ -11,12 +13,15 @@ const empty = {
   comment: '',
   place: '',
   stage: 'new',
+  status: '',
+  color: '',
 };
 
-export default function ClientForm({ initial, submitLabel, onSubmit, onCancel }) {
+export default function ClientForm({ initial, stages, submitLabel, onSubmit, onCancel }) {
   const [form, setForm] = useState({ ...empty, ...(initial || {}) });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const stageList = stages && stages.length ? stages : [{ id: 'new', label: 'Новый' }];
 
   function set(key, value) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -67,13 +72,19 @@ export default function ClientForm({ initial, submitLabel, onSubmit, onCancel })
       <div className="grid-2">
         <label>Этап воронки
           <select value={form.stage} onChange={(e) => set('stage', e.target.value)}>
-            {config.stages.map((stage) => <option key={stage.id} value={stage.id}>{stage.label}</option>)}
+            {stageList.map((stage) => <option key={stage.id} value={stage.id}>{stage.label}</option>)}
           </select>
         </label>
-        <label>Город / участок
-          <input value={form.place} onChange={(e) => set('place', e.target.value)} placeholder="Великий Новгород" />
+        <label>Статус
+          <input value={form.status || ''} onChange={(e) => set('status', e.target.value)} placeholder="Ждём ответ, горячий, перезвонить" />
         </label>
       </div>
+      <label>Цвет карточки
+        <ColorPick value={form.color} onChange={(color) => set('color', color)} />
+      </label>
+      <label>Город / участок
+        <PlaceSuggest value={form.place} onChange={(place) => set('place', place)} placeholder="Марево" />
+      </label>
       <label>Источник
         <input value={form.sourceUrl} onChange={(e) => set('sourceUrl', e.target.value)} placeholder="https://" />
       </label>
